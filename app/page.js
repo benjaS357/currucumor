@@ -1,15 +1,19 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
 import Background from './components/Background';
 import Flower from './components/Flower';
 import FloralIntro from './components/FloralIntro';
 import Invite from './components/Invite';
-import DatePlanner from './components/DatePlanner';
-import LockScreen from './components/LockScreen';
-import Ask from './components/Ask';
-import YesScreen from './components/YesScreen';
+
+// Pantallas que no se ven al inicio: se cargan solo cuando hacen falta
+// (reduce mucho el JS inicial en móvil; canvas-confetti solo llega con el "Sí")
+const DatePlanner = dynamic(() => import('./components/DatePlanner'), { ssr: false });
+const LockScreen = dynamic(() => import('./components/LockScreen'), { ssr: false });
+const Ask = dynamic(() => import('./components/Ask'), { ssr: false });
+const YesScreen = dynamic(() => import('./components/YesScreen'), { ssr: false });
 
 const variants = {
   initial: { opacity: 0, y: 40, scale: 0.94, filter: 'blur(6px)' },
@@ -39,7 +43,6 @@ export default function Home() {
             type: 'spring',
             stiffness: 130,
             damping: 20,
-            // el blur NO usa resorte (el rebote generaba blur() negativo e invalido)
             filter: { type: 'tween', duration: 0.45, ease: 'easeOut' },
           }}
         >

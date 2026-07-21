@@ -2,7 +2,7 @@
 
 export default function Flower({ type, petal, center }) {
   if (type === 'margarita') {
-    const n = 12;
+    const n = 10;
     return (
       <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
         {Array.from({ length: n }).map((_, i) => (

@@ -13,10 +13,12 @@ const PALETAS = [
   { p: '#d8a7e0', c: '#ffe08a' },
 ];
 
-const COLS = 9;
-const ROWS = 14;
-
 function buildFlowers() {
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  // menos flores (más grandes) en móvil para que cargue rápido sin dejar huecos
+  const COLS = isMobile ? 6 : 8;
+  const ROWS = isMobile ? 9 : 12;
+  const base = isMobile ? 60 : 52;
   const arr = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
@@ -27,7 +29,7 @@ function buildFlowers() {
         pal,
         left: (c + 0.5) / COLS * 100 + (Math.random() - 0.5) * 8,
         top: (r + 0.5) / ROWS * 100 + (Math.random() - 0.5) * 6,
-        size: 48 + Math.random() * 38,
+        size: base + Math.random() * 34,
         rot: (Math.random() - 0.5) * 30,
         dur: 3 + Math.random() * 3,
         delay: Math.random() * 2,

@@ -55,7 +55,7 @@ body {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
+  filter: blur(58px);
   opacity: 0.55;
   mix-blend-mode: screen;
   will-change: transform;
@@ -581,6 +581,21 @@ body {
 @media (max-width: 600px) {
   body { padding: 14px; align-items: flex-start; }
   .app { margin-top: 4vh; }
+
+  /* --- optimizaciones de rendimiento en móvil --- */
+  /* backdrop-filter es muy costoso: lo quitamos y usamos fondo más sólido */
+  .card, .island {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 245, 248, 0.94);
+  }
+  /* orbes: menos y con menos desenfoque (el blur grande pesa mucho) */
+  .orb { filter: blur(42px); opacity: 0.5; }
+  .orb-4, .orb-5 { display: none; }
+  /* las flores del mural no se balancean en móvil (muchas animaciones a la vez) */
+  .mural-half .flower .sway { animation: none; }
+  /* menos brillo/animaciones que repintan constantemente */
+  .btn-primary, .btn-yes { animation: none; }
 }
 
 @media (max-width: 480px) {

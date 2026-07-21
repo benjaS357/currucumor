@@ -17,9 +17,12 @@ export default function Background() {
   const [destellos, setDestellos] = useState([]);
 
   useEffect(() => {
+    const isMobile = window.innerWidth < 768;
+    const nPetalos = isMobile ? 9 : 18;
+    const nDestellos = isMobile ? 10 : 22;
     // pétalos / flores cayendo
     setPetalos(
-      Array.from({ length: 26 }).map(() => ({
+      Array.from({ length: nPetalos }).map(() => ({
         tipo: TIPOS[Math.floor(Math.random() * TIPOS.length)],
         pal: PALETAS[Math.floor(Math.random() * PALETAS.length)],
         left: Math.random() * 100,
@@ -32,7 +35,7 @@ export default function Background() {
     );
     // destellos que titilan
     setDestellos(
-      Array.from({ length: 30 }).map(() => ({
+      Array.from({ length: nDestellos }).map(() => ({
         left: Math.random() * 100,
         top: Math.random() * 100,
         size: 2 + Math.random() * 4,
