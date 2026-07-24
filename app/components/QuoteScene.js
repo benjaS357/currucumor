@@ -2,67 +2,105 @@
 
 import { motion } from 'framer-motion';
 
-/* Invincible (traje azul y amarillo, antifaz) */
+/* Invincible — máscara azul completa, lentes blancos angulares, traje azul y amarillo */
 function Invincible() {
   return (
-    <svg viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg">
-      {/* hombros / traje */}
-      <path d="M6 108 Q8 74 30 66 L70 66 Q92 74 94 108 Z" fill="#2a7ae0" />
-      {/* detalle amarillo hombros */}
-      <path d="M6 108 Q8 76 26 68 L30 84 Q16 90 12 108 Z" fill="#ffcf33" />
-      <path d="M94 108 Q92 76 74 68 L70 84 Q84 90 88 108 Z" fill="#ffcf33" />
+    <svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="invBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3f92f2" />
+          <stop offset="1" stopColor="#1f5cc0" />
+        </linearGradient>
+        <linearGradient id="invYel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffd94a" />
+          <stop offset="1" stopColor="#efb01c" />
+        </linearGradient>
+        <linearGradient id="invMask" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3f92f2" />
+          <stop offset="1" stopColor="#234f9e" />
+        </linearGradient>
+      </defs>
+      {/* cuerpo */}
+      <path d="M10 134 Q12 84 40 76 L80 76 Q108 84 110 134 Z" fill="url(#invBody)" />
+      {/* paneles amarillos laterales */}
+      <path d="M10 134 Q12 86 37 78 L45 106 Q22 112 18 134 Z" fill="url(#invYel)" />
+      <path d="M110 134 Q108 86 83 78 L75 106 Q98 112 102 134 Z" fill="url(#invYel)" />
+      {/* costura central */}
+      <path d="M60 80 L60 134" stroke="#173f86" strokeWidth="2" opacity="0.45" />
       {/* cuello */}
-      <rect x="42" y="54" width="16" height="16" fill="#e7b083" />
-      {/* cuello en V amarillo */}
-      <path d="M30 66 L50 82 L70 66 Q60 62 50 62 Q40 62 30 66 Z" fill="#ffcf33" />
-      {/* cabeza */}
-      <circle cx="50" cy="38" r="25" fill="#f2c6a0" />
-      {/* pelo negro */}
-      <path d="M24 36 Q22 10 50 10 Q78 10 76 36 Q69 25 50 25 Q31 25 24 36 Z" fill="#171717" />
-      <path d="M24 36 Q23 46 27 52 L31 40 Z" fill="#171717" />
-      <path d="M76 36 Q77 46 73 52 L69 40 Z" fill="#171717" />
-      {/* antifaz azul */}
-      <path d="M26 37 Q50 30 74 37 L74 46 Q50 41 26 46 Z" fill="#2358b0" />
-      {/* ojos (lentes blancos) */}
-      <path d="M34 42 q7 -4 12 0 q-6 3 -12 0 Z" fill="#ffffff" />
-      <path d="M54 42 q7 -4 12 0 q-6 3 -12 0 Z" fill="#ffffff" />
-      {/* sonrisa */}
-      <path d="M43 51 Q50 56 57 51" stroke="#a3623a" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <rect x="50" y="62" width="20" height="18" rx="4" fill="#e2a878" />
+      <rect x="50" y="62" width="20" height="6" fill="#c98a5e" opacity="0.45" />
+      {/* cabeza (piel) */}
+      <circle cx="60" cy="44" r="31" fill="#f2c6a0" />
+      {/* máscara azul (cubre arriba, deja boca/mentón) */}
+      <path d="M29 46 Q29 13 60 13 Q91 13 91 46 Q91 55 87 59 L72 55 Q60 51 48 55 L33 59 Q29 55 29 46 Z" fill="url(#invMask)" />
+      {/* piezas laterales de la máscara */}
+      <path d="M29 47 Q30 63 41 73 L47 60 Q37 57 33 59 Q30 55 29 47 Z" fill="url(#invMask)" />
+      <path d="M91 47 Q90 63 79 73 L73 60 Q83 57 87 59 Q90 55 91 47 Z" fill="url(#invMask)" />
+      {/* lentes blancos angulares */}
+      <path d="M37 45 L53 39 L54 47 L39 52 Z" fill="#fff" stroke="#12325f" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M83 45 L67 39 L66 47 L81 52 Z" fill="#fff" stroke="#12325f" strokeWidth="1.6" strokeLinejoin="round" />
+      {/* nariz + sonrisa */}
+      <path d="M57 59 Q60 62 63 59" stroke="#c98a5e" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M51 66 Q60 72 69 66" stroke="#9c5a34" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      {/* brillo de la máscara */}
+      <path d="M40 23 Q54 17 66 21" stroke="#9ecbff" strokeWidth="3" fill="none" strokeLinecap="round" opacity="0.55" />
     </svg>
   );
 }
 
-/* Atom Eve (traje rosa y blanco, pelo rojo) */
+/* Atom Eve — pelo rojo, traje rosa y blanco, destellos de energía */
 function Eve() {
   return (
-    <svg viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg">
-      {/* hombros / traje */}
-      <path d="M6 108 Q8 74 30 66 L70 66 Q92 74 94 108 Z" fill="#ff5fa0" />
-      {/* detalle blanco */}
-      <path d="M40 66 L50 108 L60 66 Q50 62 40 66 Z" fill="#ffffff" />
+    <svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="eveBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ff7cb2" />
+          <stop offset="1" stopColor="#ef4d93" />
+        </linearGradient>
+        <linearGradient id="eveHair" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ff6f42" />
+          <stop offset="1" stopColor="#d83a22" />
+        </linearGradient>
+      </defs>
+      {/* cuerpo */}
+      <path d="M10 134 Q12 84 40 76 L80 76 Q108 84 110 134 Z" fill="url(#eveBody)" />
+      {/* panel blanco */}
+      <path d="M46 78 L60 134 L74 78 Q60 74 46 78 Z" fill="#fff" opacity="0.9" />
+      {/* cuello en V */}
+      <path d="M40 76 L60 90 L80 76 Q60 72 40 76 Z" fill="#ffd0e2" />
       {/* cuello */}
-      <rect x="42" y="54" width="16" height="16" fill="#e7b083" />
-      {/* cuello en V blanco */}
-      <path d="M30 66 L50 82 L70 66 Q60 62 50 62 Q40 62 30 66 Z" fill="#ffd9e6" />
+      <rect x="50" y="62" width="20" height="18" rx="4" fill="#e2a878" />
+      <rect x="50" y="62" width="20" height="6" fill="#c98a5e" opacity="0.45" />
+      {/* pelo de atrás */}
+      <path d="M24 58 Q15 14 60 11 Q105 14 96 58 Q99 30 60 27 Q21 30 24 58 Z" fill="url(#eveHair)" />
       {/* cabeza */}
-      <circle cx="50" cy="38" r="25" fill="#f2c6a0" />
-      {/* pelo rojo */}
-      <path d="M22 44 Q18 12 50 10 Q82 12 78 44 Q80 30 68 24 Q60 19 50 19 Q40 19 32 24 Q20 30 22 44 Z" fill="#e8492f" />
-      <path d="M22 44 Q19 56 27 62 L33 48 Z" fill="#e8492f" />
-      <path d="M78 44 Q81 56 73 62 L67 48 Z" fill="#e8492f" />
-      {/* diadema */}
-      <path d="M27 27 Q50 18 73 27 L73 32 Q50 24 27 32 Z" fill="#ff9ec4" />
+      <circle cx="60" cy="44" r="30" fill="#f2c6a0" />
+      {/* flequillo */}
+      <path d="M31 41 Q30 15 60 15 Q90 15 89 41 Q84 27 74 25 Q78 34 71 37 Q66 26 60 26 Q54 26 52 35 Q49 28 46 25 Q36 27 31 41 Z" fill="url(#eveHair)" />
+      {/* mechones laterales */}
+      <path d="M30 40 Q25 60 34 72 L41 50 Q34 45 30 40 Z" fill="url(#eveHair)" />
+      <path d="M90 40 Q95 60 86 72 L79 50 Q86 45 90 40 Z" fill="url(#eveHair)" />
       {/* ojos */}
-      <ellipse cx="42" cy="41" rx="3.4" ry="4.4" fill="#3a2a2a" />
-      <ellipse cx="58" cy="41" rx="3.4" ry="4.4" fill="#3a2a2a" />
-      {/* brillo ojos */}
-      <circle cx="43.2" cy="39.6" r="1.1" fill="#fff" />
-      <circle cx="59.2" cy="39.6" r="1.1" fill="#fff" />
+      <ellipse cx="50" cy="46" rx="4" ry="5.4" fill="#3a2a2a" />
+      <ellipse cx="70" cy="46" rx="4" ry="5.4" fill="#3a2a2a" />
+      <circle cx="51.5" cy="44" r="1.5" fill="#fff" />
+      <circle cx="71.5" cy="44" r="1.5" fill="#fff" />
+      {/* pestañas */}
+      <path d="M45 42 Q47 40 49.5 41" stroke="#3a2a2a" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <path d="M70.5 41 Q73 40 75 42" stroke="#3a2a2a" strokeWidth="1.4" fill="none" strokeLinecap="round" />
       {/* rubor */}
-      <circle cx="35" cy="48" r="4" fill="#ff8fb5" opacity="0.55" />
-      <circle cx="65" cy="48" r="4" fill="#ff8fb5" opacity="0.55" />
+      <circle cx="42" cy="54" r="4.6" fill="#ff8fb5" opacity="0.5" />
+      <circle cx="78" cy="54" r="4.6" fill="#ff8fb5" opacity="0.5" />
       {/* sonrisa */}
-      <path d="M44 50 Q50 55 56 50" stroke="#a3623a" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <path d="M52 58 Q60 64 68 58" stroke="#9c5a34" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      {/* destellos de energía rosa */}
+      <g fill="#ff9ec4">
+        <path d="M16 38 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z" />
+        <circle cx="104" cy="34" r="2.2" />
+        <circle cx="13" cy="66" r="1.6" />
+        <path d="M104 62 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z" />
+      </g>
     </svg>
   );
 }
@@ -77,7 +115,7 @@ export default function QuoteScene({ onContinue }) {
     >
       <div className="heroes">
         <motion.div
-          className="hero"
+          className="hero hero-inv"
           initial={{ x: -40, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 0.2, type: 'spring', stiffness: 120 }}
@@ -95,7 +133,7 @@ export default function QuoteScene({ onContinue }) {
         </motion.div>
 
         <motion.div
-          className="hero"
+          className="hero hero-eve"
           initial={{ x: 40, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 0.2, type: 'spring', stiffness: 120 }}

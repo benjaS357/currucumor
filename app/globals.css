@@ -596,13 +596,12 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
   margin-bottom: 20px;
 }
-.quote-card .hero {
-  width: 96px;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
-}
+.quote-card .hero { width: 108px; }
+.quote-card .hero-inv { filter: drop-shadow(0 6px 16px rgba(46, 120, 236, 0.55)); }
+.quote-card .hero-eve { filter: drop-shadow(0 6px 16px rgba(255, 90, 165, 0.55)); }
 .quote-card .hero svg { width: 100%; height: auto; display: block; }
 .heart-between {
   font-size: 2rem;
