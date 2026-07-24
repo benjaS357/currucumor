@@ -12,6 +12,7 @@ import Invite from './components/Invite';
 // (reduce mucho el JS inicial en móvil; canvas-confetti solo llega con el "Sí")
 const DatePlanner = dynamic(() => import('./components/DatePlanner'), { ssr: false });
 const LockScreen = dynamic(() => import('./components/LockScreen'), { ssr: false });
+const QuoteScene = dynamic(() => import('./components/QuoteScene'), { ssr: false });
 const Ask = dynamic(() => import('./components/Ask'), { ssr: false });
 const YesScreen = dynamic(() => import('./components/YesScreen'), { ssr: false });
 
@@ -22,7 +23,7 @@ const variants = {
 };
 
 export default function Home() {
-  const [phase, setPhase] = useState('invite'); // invite | planner | lock | ask | yes
+  const [phase, setPhase] = useState('invite'); // invite | planner | lock | quote | ask | yes
   const [muralOpen, setMuralOpen] = useState(false);
 
   const mostrarCandado = muralOpen && (phase === 'invite' || phase === 'planner');
@@ -30,6 +31,8 @@ export default function Home() {
   return (
     <>
       <Background />
+
+      {phase === 'quote' && <div className="quote-dim" aria-hidden />}
 
       <AnimatePresence mode="wait">
         <motion.main
@@ -49,8 +52,9 @@ export default function Home() {
           {phase === 'invite' && <Invite onYes={() => setPhase('planner')} />}
           {phase === 'planner' && <DatePlanner />}
           {phase === 'lock' && (
-            <LockScreen onUnlock={() => setPhase('ask')} onBack={() => setPhase('planner')} />
+            <LockScreen onUnlock={() => setPhase('quote')} onBack={() => setPhase('planner')} />
           )}
+          {phase === 'quote' && <QuoteScene onContinue={() => setPhase('ask')} />}
           {phase === 'ask' && <Ask onYes={() => setPhase('yes')} />}
           {phase === 'yes' && <YesScreen />}
         </motion.main>
